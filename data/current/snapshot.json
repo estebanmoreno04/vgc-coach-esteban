@@ -1,6 +1,6 @@
 {
  "schema_version": "meta-snapshot-v2",
- "generated_at": "2026-11-30T18:53:13Z",
+ "generated_at": "2026-11-30T19:23:27Z",
  "regulation": {
   "regulation_id": "M-C",
   "label": "Regulation Set M-C",
@@ -13,7 +13,7 @@
   },
   "confidence": "high",
   "stale": false,
-  "checked_at": "2026-11-30T18:53:13Z"
+  "checked_at": "2026-11-30T19:23:27Z"
  },
  "early_meta": false,
  "early_meta_reasons": [],
@@ -105431,7 +105431,7 @@
    "url": "https://vgchistory.com/",
    "credit": "Data from VGC History (https://vgchistory.com)",
    "status": "ok",
-   "new_events": 1,
+   "new_events": 0,
    "skipped": 0,
    "errors": []
   },
@@ -105451,7 +105451,7 @@
    "url": "https://play.limitlesstcg.com/api/",
    "credit": "Data from the Limitless tournament platform (https://play.limitlesstcg.com)",
    "status": "ok",
-   "new_events": 5,
+   "new_events": 0,
    "skipped": 0,
    "errors": []
   }
