@@ -9,14 +9,6 @@
    "name": "VGC Gemeinde Stuttgart Prep 🇩🇪",
    "complete": true
   },
-  "limitless_api:6abaa2a5880ed327106dea23": {
-   "status": "ok",
-   "fetched_at": "2026-10-30T18:11:42Z",
-   "segment": "online",
-   "date": "2026-10-28",
-   "name": "Alpensee Tour (Reg M-C) #81",
-   "complete": true
-  },
   "limitless_api:6ac02d2b85920e4d2536238f": {
    "status": "ok",
    "fetched_at": "2026-11-09T15:50:59Z",
@@ -25,36 +17,12 @@
    "name": "🍋Sitrus-Series🍋|Champions-MC|#81",
    "complete": true
   },
-  "limitless_api:6ac965538a8383117e3e813d": {
-   "status": "ok",
-   "fetched_at": "2026-10-30T18:11:42Z",
-   "segment": "online",
-   "date": "2026-10-28",
-   "name": "🍋Sitrus-Series🍋|Champions-MC|#80",
-   "complete": true
-  },
   "limitless_api:6ac96979115c12b73a5a0104": {
    "status": "ok",
    "fetched_at": "2026-11-16T15:26:57Z",
    "segment": "online",
    "date": "2026-11-13",
    "name": "NEW SEASON START❗|👑CROWN FIGHT Bo3 TOUR #91👑",
-   "complete": true
-  },
-  "limitless_api:6ad75a2d8a8383117e3eff78": {
-   "status": "ok",
-   "fetched_at": "2026-10-30T18:11:42Z",
-   "segment": "online",
-   "date": "2026-10-26",
-   "name": "Amyverse VGC Champions Arena #16 ❤️ Cash Prize!",
-   "complete": true
-  },
-  "limitless_api:6ad8e3398a8383117e3f0b5b": {
-   "status": "ok",
-   "fetched_at": "2026-10-30T18:11:42Z",
-   "segment": "online",
-   "date": "2026-10-27",
-   "name": "Tuesday Throwdowns #2 ($50 for the Winner!)",
    "complete": true
   },
   "limitless_api:6ad8eb068a8383117e3f0b99": {
@@ -89,44 +57,12 @@
    "name": "Alpensee Tour (Reg M-C) #84",
    "complete": true
   },
-  "limitless_api:6ad923ae115c12b73a5a941c": {
+  "limitless_api:6ad8f15d115c12b73a5a907e": {
    "status": "ok",
-   "fetched_at": "2026-10-30T18:11:42Z",
+   "fetched_at": "2026-11-30T18:53:13Z",
    "segment": "online",
-   "date": "2026-10-28",
-   "name": "GLORY OF CHAMPIONS #2 - REGULATION M-C",
-   "complete": true
-  },
-  "limitless_api:6ada09eb115c12b73a5a9904": {
-   "status": "ok",
-   "fetched_at": "2026-10-30T18:11:42Z",
-   "segment": "online",
-   "date": "2026-10-27",
-   "name": "VGC UmbreNews 27.10.2026 #37 - Champion",
-   "complete": true
-  },
-  "limitless_api:6adc561191617679e849fa45": {
-   "status": "ok",
-   "fetched_at": "2026-11-09T15:50:59Z",
-   "segment": "online",
-   "date": "2026-10-30",
-   "name": "Friday Fight Night 79! $50 Prize & Team Report",
-   "complete": true
-  },
-  "limitless_api:6adf6f5f80a8f79408d1e986": {
-   "status": "ok",
-   "fetched_at": "2026-10-30T18:11:42Z",
-   "segment": "online",
-   "date": "2026-10-29",
-   "name": "MetaVGC Arena #3 | Reg M-C | $10 Prize + Shinies",
-   "complete": true
-  },
-  "limitless_api:6adf94b780a8f79408d1eb2f": {
-   "status": "ok",
-   "fetched_at": "2026-10-30T18:11:42Z",
-   "segment": "online",
-   "date": "2026-10-26",
-   "name": "Spooky Cup - $500 PRIZE POOL",
+   "date": "2026-11-25",
+   "name": "Alpensee Tour (Reg M-C) #85",
    "complete": true
   },
   "limitless_api:6adff5e180a8f79408d1f34d": {
@@ -233,6 +169,14 @@
    "name": "Amyverse VGC Champions Arena #19 ❤️ Cash Prize!",
    "complete": true
   },
+  "limitless_api:6af5b1c900d53a11f5b91f07": {
+   "status": "ok",
+   "fetched_at": "2026-11-30T18:53:13Z",
+   "segment": "online",
+   "date": "2026-11-25",
+   "name": "🍋Sitrus-Series🍋|Champions-MC|#84",
+   "complete": true
+  },
   "limitless_api:6af66fed00d53a11f5b9293e": {
    "status": "ok",
    "fetched_at": "2026-11-23T17:50:27Z",
@@ -257,13 +201,38 @@
    "name": "Friday Fight Night 82! $50 Prize & Team Report",
    "complete": true
   },
-  "limitlessvgc:450": {
+  "limitless_api:6afba7bfb2fccaf0272d46ea": {
    "status": "ok",
-   "fetched_at": "2026-11-23T17:50:27Z",
+   "fetched_at": "2026-11-30T18:53:13Z",
+   "segment": "online",
+   "date": "2026-11-23",
+   "name": "Amyverse VGC Champions Arena #20 ❤️ Cash Prize!",
+   "complete": true
+  },
+  "limitless_api:6afcb24bee43ef78914773e1": {
+   "status": "ok",
+   "fetched_at": "2026-11-30T18:53:13Z",
+   "segment": "online",
+   "date": "2026-11-24",
+   "name": "Beaniest Path to Stuttgart! #5 M-C Shiny Prizes",
+   "complete": true
+  },
+  "limitless_api:6b013e66e0b5cca158bba495": {
+   "status": "ok",
+   "fetched_at": "2026-11-30T18:53:13Z",
+   "segment": "online",
+   "date": "2026-11-27",
+   "name": "Friday Fight Night 83! $50 Prize & Team Report",
+   "complete": true
+  },
+  "vgchistory:laic-2026": {
+   "status": "ok",
+   "fetched_at": "2026-11-30T18:53:13Z",
    "segment": "in_person",
    "date": "2026-11-20",
-   "name": "LAIC 2026–27, São Paulo",
-   "complete": false
+   "name": "2027 Latin America International Championships",
+   "complete": true,
+   "city": "sao-paulo"
   },
   "vgchistory:regional-baltimore-2027": {
    "status": "ok",

@@ -25,7 +25,7 @@
   },
   "official_url": "https://champions-news.pokemon-home.com/en/page/816.html",
   "detected_at": "2026-10-21T15:46:26Z",
-  "checked_at": "2026-11-23T17:50:27Z",
+  "checked_at": "2026-11-30T18:53:13Z",
   "confidence": "high",
   "stale": false,
   "agreeing_sources": [
@@ -36,7 +36,20 @@
     "victory_road"
   ],
   "previous_regulation_id": null,
-  "next_regulation": null,
+  "next_regulation": {
+    "regulation_id": "M-D",
+    "expected_window": {
+      "start": "2026-12-02T02:00:00Z",
+      "end": "2027-03-03T01:59:00Z",
+      "precision": "minute",
+      "source_id": "official_news"
+    },
+    "official_url": "https://champions-news.pokemon-home.com/en/page/878.html",
+    "sources": [
+      "official_news",
+      "victory_road"
+    ]
+  },
   "sources": [
     {
       "source_id": "official_news",
@@ -45,9 +58,11 @@
       "url": "https://champions-news.pokemon-home.com/en/json/list.json",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-11-23T17:50:27Z",
+      "fetched_at": "2026-11-30T18:53:13Z",
       "current_vote": "M-C",
-      "upcoming": [],
+      "upcoming": [
+        "M-D"
+      ],
       "notes": []
     },
     {
@@ -57,7 +72,7 @@
       "url": "https://vgchistory.com/data.js",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-11-23T17:50:27Z",
+      "fetched_at": "2026-11-30T18:53:13Z",
       "current_vote": "M-C",
       "upcoming": [],
       "notes": []
@@ -69,11 +84,11 @@
       "url": "https://play.limitlesstcg.com/api/",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-11-23T17:50:27Z",
+      "fetched_at": "2026-11-30T18:53:13Z",
       "current_vote": "M-C",
       "upcoming": [],
       "notes": [
-        "Large recent tournaments by format: M-C x18"
+        "Large recent tournaments by format: M-C x12"
       ]
     },
     {
@@ -83,9 +98,11 @@
       "url": "https://victoryroad.pro/champions-regulations/",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-11-23T17:50:27Z",
+      "fetched_at": "2026-11-30T18:53:13Z",
       "current_vote": "M-C",
-      "upcoming": [],
+      "upcoming": [
+        "M-D"
+      ],
       "notes": []
     },
     {
@@ -95,7 +112,7 @@
       "url": "https://www.pikalytics.com/ai/pokedex",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-11-23T17:50:27Z",
+      "fetched_at": "2026-11-30T18:53:13Z",
       "current_vote": "M-C",
       "upcoming": [],
       "notes": [
