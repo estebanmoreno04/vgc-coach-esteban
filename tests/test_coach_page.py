@@ -68,6 +68,14 @@ class CoachPageTests(unittest.TestCase):
         for src in sources:
             self.assertRegex(src, r"^https://cdn\.jsdelivr\.net/npm/@smogon/calc@\d+\.\d+\.\d+/")
 
+    def test_chat_sprites_never_build_an_empty_name_pattern(self) -> None:
+        # An empty alternation matches "" everywhere and froze the chat when a new regulation had no data.
+        template = build_coach_page.TEMPLATE.read_text(encoding="utf-8")
+        self.assertIn("const nameRe = nameIds.size ?", template)
+        self.assertIn("if (!nameRe) return;", template)
+        self.assertIn('nameIds.delete("");', template)
+        self.assertIn("if (!m[1]) { nameRe.lastIndex++; continue; }", template)
+
     def test_catalog_covers_cached_sprites_without_usage(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             cache = Path(tmp)

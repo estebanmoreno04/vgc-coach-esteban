@@ -1228,9 +1228,14 @@ section.planner { display: grid; gap: 26px; }
   for (const r of core.usageRows) nameIds.set(r.name.toLowerCase(), r.species);
   for (const m of core.megas) nameIds.set(m.name.toLowerCase(), m.mega);
   for (const [id, name] of Object.entries((DATA.dex && DATA.dex.names) || {})) if (!nameIds.has(String(name).toLowerCase())) nameIds.set(String(name).toLowerCase(), id);
-  const nameRe = new RegExp(`(?<![\\p{L}\\d-])(${[...nameIds.keys()].sort((a, b) => b.length - a.length)
-    .map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}\\d])`, "giu");
+  // The catalog keeps sprites working while a new regulation has no usage data yet.
+  for (const id of core.catalog) { const name = core.display(id).toLowerCase(); if (!nameIds.has(name)) nameIds.set(name, id); }
+  nameIds.delete("");
+  // With no names the pattern would match the empty string everywhere: skip decoration instead.
+  const nameRe = nameIds.size ? new RegExp(`(?<![\\p{L}\\d-])(${[...nameIds.keys()].sort((a, b) => b.length - a.length)
+    .map((n) => n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})(?![\\p{L}\\d])`, "giu") : null;
   function decorate(el) {
+    if (!nameRe) return;
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, {
       acceptNode: (n) => (n.parentElement.closest("code, pre, a, .pk-inline") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
     });
@@ -1244,6 +1249,7 @@ section.planner { display: grid; gap: 26px; }
       const frag = document.createDocumentFragment();
       let last = 0, m;
       while ((m = nameRe.exec(text))) {
+        if (!m[1]) { nameRe.lastIndex++; continue; } // never loop on an empty match
         const id = nameIds.get(m[1].toLowerCase());
         const img = spr(id, "");
         if (!img) continue;
