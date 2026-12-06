@@ -31,7 +31,7 @@
 [hidden] { display: none !important; }
 html, body { height: 100%; }
 body {
-  background: var(--bg); color: var(--ink); font: 15px/1.6 var(--sans);
+  margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.6 var(--sans);
   padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
   -webkit-font-smoothing: antialiased;
 }
@@ -549,7 +549,15 @@ section.planner { display: grid; gap: 26px; }
     const onlineCard = `<div class="card online"><header><h2>Torneos online</h2><span class="count">${onlineEvents.length} en ${DATA.snapshot.online_window_days} días</span></header>
       <div class="rows">${onlineEvents.slice(0, 5).map((e) => eventRow(e, e.name)).join("")}</div>
       <button type="button" class="more" data-open="online-list">Ver los ${onlineEvents.length} torneos</button></div>`;
-    $("meta-home").innerHTML = usageCard + trendCard + regionalCard + onlineCard;
+    if (!inPerson.events && !onlineSeg.events) {
+      $("meta-home").innerHTML = `<div class="card" style="grid-column:1/-1"><header><h2>${esc(st.label || st.regulation)}: aún sin torneos</h2></header>
+        <p class="sub">La regulación acaba de empezar. En cuanto haya regionales y torneos online con 64+ jugadores, aparecerán aquí uso, tendencia y equipos. El chat y el planner ya funcionan (sin datos de uso todavía).</p></div>`;
+      return;
+    }
+    const emptyRows = (text) => `<p class="sub">${text}</p>`;
+    $("meta-home").innerHTML = usageCard + trendCard
+      + (regionals.length ? regionalCard : `<div class="card"><header><h2>Torneos presenciales</h2><span class="count">0 regionales</span></header>${emptyRows("Aún no hay regionales de esta regulación.")}</div>`)
+      + (onlineEvents.length ? onlineCard : `<div class="card online"><header><h2>Torneos online</h2><span class="count">0 torneos</span></header>${emptyRows("Aún no hay torneos online de esta regulación.")}</div>`);
   }
 
   function usageView(seg) {
@@ -872,6 +880,7 @@ section.planner { display: grid; gap: 26px; }
   const allNames = [...new Set([
     ...core.usageRows.slice().sort((a, b) => (b.total.share || 0) - (a.total.share || 0)).map((r) => r.name),
     ...core.megas.map((m) => m.name),
+    ...[...core.catalog].map((id) => core.display(id)).sort(),
   ])];
   $("all-species").innerHTML = allNames.map((n) => `<option value="${esc(n)}"></option>`).join("");
   const resolveId = (name) => { try { const r = core.resolveSpecies(name); return r.mega || r.species; } catch (e) { return null; } };
@@ -992,6 +1001,7 @@ section.planner { display: grid; gap: 26px; }
   function renderRivals() {
     const list = rivals[plan.source] || [];
     document.querySelectorAll("#pl-source button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.source === plan.source)));
+    if (!list.length) { $("pl-list").innerHTML = '<p class="sub">Aún no hay equipos de esta regulación: aparecerán cuando haya regionales.</p>'; return; }
     $("pl-list").innerHTML = list.map((r) => `<button type="button" class="rival" data-rival="${esc(r.key)}" aria-pressed="${plan.open === r.key}">
       <span class="six">${r.team.map((m) => spr(resolveId(m.name), "")).join("")}</span>
       <span class="lbl"><span>${esc(rivalLabel(r))}</span>${hasPlan(r.key) ? '<span class="done">plan ✓</span>' : ""}</span></button>`).join("");
@@ -1144,7 +1154,7 @@ section.planner { display: grid; gap: 26px; }
   // ---- export ----
   function plannedRivals() { return [...rivals.recent, ...rivals.common].filter((r) => hasPlan(r.key)); }
   function planMarkdown() {
-    const lines = [`# ${plan.name || "Plan de emparejamientos"} · Coach VGC`, ``, `${st.label || st.regulation} · datos hasta ${st.data_through}`, ``,
+    const lines = [`# ${plan.name || "Plan de emparejamientos"} · Coach VGC`, ``, `${st.label || st.regulation} · ${st.data_through ? `datos hasta ${st.data_through}` : "sin torneos aún"}`, ``,
       `**Mi equipo:** ${myTeam().map((m) => m.name).join(", ") || "(sin rellenar)"}`, ``];
     for (const r of plannedRivals()) {
       const p = planFor(r.key);
@@ -1176,7 +1186,7 @@ section.planner { display: grid; gap: 26px; }
     g.fillStyle = "#111113"; g.fillRect(0, 0, W, canvas.height);
     const sprite = async (id, x, y, size) => { const key = sprId(id); if (!key) return; const im = await loadImg(`data:image/png;base64,${SPR[key]}`); if (im) g.drawImage(im, x, y, size, size); };
     g.fillStyle = "#ebebed"; g.font = "500 34px Newsreader, Georgia, serif"; g.fillText((plan.name || "Plan de emparejamientos").slice(0, 60), 40, 58);
-    g.fillStyle = "#85858d"; g.font = "15px Figtree, system-ui, sans-serif"; g.fillText(`Coach VGC · ${st.label || st.regulation} · datos hasta ${st.data_through}`, 40, 86);
+    g.fillStyle = "#85858d"; g.font = "15px Figtree, system-ui, sans-serif"; g.fillText(`Coach VGC · ${st.label || st.regulation} · ${st.data_through ? `datos hasta ${st.data_through}` : "sin torneos aún"}`, 40, 86);
     g.fillStyle = "#85858d"; g.font = "600 12px Figtree, system-ui, sans-serif"; g.fillText("MI EQUIPO", 40, 122);
     for (const [i, m] of myTeam().entries()) await sprite(resolveId(m.name), 40 + i * 74, 126, 72);
     for (const [row, r] of list.entries()) {

@@ -57,6 +57,15 @@ def load_sprites(cache_dir: Path, wanted: set[str]) -> dict[str, str]:
     return sprites
 
 
+def cached_sprite_ids(cache_dir: Path | None) -> set[str]:
+    """Ids with a downloaded sprite: with the Pokedex they form the page's catalog of known Pokemon."""
+    manifest_path = cache_dir / "manifest.json" if cache_dir else None
+    if not manifest_path or not manifest_path.exists():
+        return set()
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    return {sprite_id for sprite_id, entry in manifest.items() if (entry or {}).get("file")}
+
+
 def compact(data: query.MetaData, sprite_dir: Path | None = None, sprite_credit: str | None = None) -> dict[str, Any]:
     regulation = data.regulation
     snapshot = data.snapshot
@@ -164,7 +173,10 @@ def compact(data: query.MetaData, sprite_dir: Path | None = None, sprite_credit:
     shown = known | {
         query_slug(mon[0]) for event in by_event for team in event[11] for mon in team[4]
     } | {query_slug(mon[0]) for team in top_cut for mon in team[7]}
-    sprites = load_sprites(sprite_dir, shown) if sprite_dir else {}
+    # The catalog lets the planner, the chat and name search work before a new regulation has data:
+    # it is a list of names and sprites only, never usage numbers.
+    catalog = known | set(dex.names) | cached_sprite_ids(sprite_dir)
+    sprites = load_sprites(sprite_dir, shown | catalog) if sprite_dir else {}
     return {
         "regulation": {
             "id": regulation["regulation_id"],
@@ -215,13 +227,14 @@ def compact(data: query.MetaData, sprite_dir: Path | None = None, sprite_credit:
             "megas": trend_rows("megas"),
         },
         "dex": {
-            "names": {key: value for key, value in dex.names.items() if key in known},
+            "names": {key: value for key, value in dex.names.items() if key in catalog},
             "mega_base": {key: value for key, value in dex.mega_base.items()},
             "stones": dict(dex.stones),
         },
         "credits": [source.get("credit") for source in snapshot["sources"] if source.get("credit")]
         + ([sprite_credit] if sprites and sprite_credit else []),
         "sprites": sprites,
+        "catalog": sorted(catalog),
     }
 
 
@@ -236,7 +249,16 @@ def render(payload: dict[str, Any], template: str, core: str) -> str:
         raise ValueError("core.js must not contain a closing script tag")
     # Keep the JSON safe inside a <script> element.
     raw = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    return template.replace(CORE_PLACEHOLDER, core, 1).replace(PLACEHOLDER, raw, 1)
+    body = template.replace(CORE_PLACEHOLDER, core, 1).replace(PLACEHOLDER, raw, 1)
+    # A complete document: the template holds the head (title, fonts, styles) and then the page.
+    head, marker, rest = body.partition('<div class="app">')
+    if not marker:
+        raise ValueError("template is missing the app container")
+    return (
+        '<!DOCTYPE html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n'
+        '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n'
+        f"{head.rstrip()}\n</head>\n<body>\n{marker}{rest.rstrip()}\n</body>\n</html>\n"
+    )
 
 
 def build(data_dir: Path = query.DEFAULT_DATA_DIR, output: Path = DEFAULT_OUTPUT, *, sprites: bool = True) -> Path:

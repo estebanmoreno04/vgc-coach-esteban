@@ -57,6 +57,7 @@
     const regionals = byEvent.filter((e) => e.segment === "in_person");
     const trendData = DATA.trend || { available: false, species: [], megas: [] };
     const dex = DATA.dex || { names: {}, mega_base: {}, stones: {} };
+    const catalog = new Set(DATA.catalog || []);
     const display = (id) => (id ? dex.names[id] || (usageBy.get(id) || {}).name || id.split("-").map((p) => p[0].toUpperCase() + p.slice(1)).join("-") : null);
     const baseOf = (mega) => dex.mega_base[mega] || mega.split("-mega")[0];
 
@@ -86,11 +87,12 @@
       if (usageBy.has(key)) return { species: key, mega: null };
       for (const row of usageRows) if (slug(row.name) === key) return { species: row.species, mega: null };
       for (const row of megas) if (slug(row.name) === key) return { species: baseOf(row.mega), mega: row.mega };
-      const candidates = [...usageBy.keys(), ...megaBy.keys()];
+      if (catalog.has(key)) return /-mega(-|$)/.test(key) ? { species: baseOf(key), mega: key } : { species: key, mega: null };
+      const candidates = [...new Set([...usageBy.keys(), ...megaBy.keys(), ...catalog])];
       const ranked = candidates.map((c) => [c, levenshtein(key, c)]).sort((a, b) => a[1] - b[1]);
       if (ranked.length && ranked[0][1] <= Math.max(1, Math.floor(key.length / 6))) {
         const best = ranked[0][0];
-        return megaBy.has(best) ? { species: baseOf(best), mega: best } : { species: best, mega: null };
+        return megaBy.has(best) || /-mega(-|$)/.test(best) ? { species: baseOf(best), mega: best } : { species: best, mega: null };
       }
       const hint = ranked.slice(0, 3).map((r) => display(r[0])).join(", ");
       throw new Error(`"${text}" no aparece en los datos actuales. ¿Quizá: ${hint}?`);
@@ -727,7 +729,7 @@
       ];
     }
 
-    return { status, usage, pokemon, matchup, topCut, trend, regionalSeries, listEvents, eventUsage, shortEvent, parseTeam, analyzeTeam, resolveSpecies, megaFor, calcDamage, calcSpeed, typeMatchup, matchupSheet, plannerRivals, showdownText, planMember, digest, instructions, tools, usageRows, megas, byEvent, regionals, display };
+    return { status, usage, pokemon, matchup, topCut, trend, regionalSeries, listEvents, eventUsage, shortEvent, parseTeam, analyzeTeam, resolveSpecies, megaFor, calcDamage, calcSpeed, typeMatchup, matchupSheet, plannerRivals, showdownText, planMember, digest, instructions, tools, usageRows, megas, byEvent, regionals, catalog, display };
   }
 
   return { create, slug, pct };

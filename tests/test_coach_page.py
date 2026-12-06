@@ -51,7 +51,9 @@ class CoachPageTests(unittest.TestCase):
         self.assertNotIn(build_coach_page.PLACEHOLDER, self.html)
         self.assertNotIn(build_coach_page.CORE_PLACEHOLDER, self.html)
         self.assertIn("VGCCoachCore", self.html)
-        self.assertTrue(self.html.lstrip().startswith("<title>"))
+        self.assertTrue(self.html.startswith("<!DOCTYPE html>"))
+        self.assertLess(self.html.index("</head>"), self.html.index('<div class="app">'))
+        self.assertTrue(self.html.rstrip().endswith("</html>"))
         data = json.loads(re.search(r"const DATA = (\{[\s\S]*?\});\s*\n\s*const core =", self.html).group(1))
         self.assertEqual(data["regulation"]["id"], "M-C")
         self.assertEqual(data["usage"][0][0], "incineroar")
@@ -65,6 +67,15 @@ class CoachPageTests(unittest.TestCase):
         self.assertTrue(sources)
         for src in sources:
             self.assertRegex(src, r"^https://cdn\.jsdelivr\.net/npm/@smogon/calc@\d+\.\d+\.\d+/")
+
+    def test_catalog_covers_cached_sprites_without_usage(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp)
+            (cache / "manifest.json").write_text(json.dumps({"zapdos": {"file": "zapdos.png"}, "raichu-mega-y": {"file": None}}))
+            self.assertEqual(build_coach_page.cached_sprite_ids(cache), {"zapdos"})
+        self.assertEqual(build_coach_page.cached_sprite_ids(None), set())
+        data = json.loads(DATA_RE.search(self.html).group(1))
+        self.assertTrue({row[0] for row in data["usage"]} <= set(data["catalog"]))
 
     def test_sprite_names_and_embedding(self) -> None:
         import fetch_sprites

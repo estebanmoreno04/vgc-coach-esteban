@@ -1,0 +1,319 @@
+{
+ "regulation_id": "M-C",
+ "events": {
+  "limitless_api:6ab2b78bf127b1b52c27fa42": {
+   "status": "ok",
+   "fetched_at": "2026-11-23T17:50:27Z",
+   "segment": "online",
+   "date": "2026-11-22",
+   "name": "VGC Gemeinde Stuttgart Prep 🇩🇪",
+   "complete": true
+  },
+  "limitless_api:6ac02d2b85920e4d2536238f": {
+   "status": "ok",
+   "fetched_at": "2026-11-09T15:50:59Z",
+   "segment": "online",
+   "date": "2026-11-04",
+   "name": "🍋Sitrus-Series🍋|Champions-MC|#81",
+   "complete": true
+  },
+  "limitless_api:6ac96979115c12b73a5a0104": {
+   "status": "ok",
+   "fetched_at": "2026-11-16T15:26:57Z",
+   "segment": "online",
+   "date": "2026-11-13",
+   "name": "NEW SEASON START❗|👑CROWN FIGHT Bo3 TOUR #91👑",
+   "complete": true
+  },
+  "limitless_api:6ad8eb068a8383117e3f0b99": {
+   "status": "ok",
+   "fetched_at": "2026-11-23T17:50:27Z",
+   "segment": "online",
+   "date": "2026-11-20",
+   "name": "Talon's FIGHT CLUB #111 POKEMON CHAMPIONS REG M-C",
+   "complete": true
+  },
+  "limitless_api:6ad8f05b115c12b73a5a9075": {
+   "status": "ok",
+   "fetched_at": "2026-11-09T15:50:59Z",
+   "segment": "online",
+   "date": "2026-11-04",
+   "name": "Alpensee Tour (Reg M-C) #82",
+   "complete": true
+  },
+  "limitless_api:6ad8f0ae8a8383117e3f0c23": {
+   "status": "ok",
+   "fetched_at": "2026-11-16T15:26:57Z",
+   "segment": "online",
+   "date": "2026-11-11",
+   "name": "Alpensee Tour (Reg M-C) #83",
+   "complete": true
+  },
+  "limitless_api:6ad8f12b8a8383117e3f0c26": {
+   "status": "ok",
+   "fetched_at": "2026-11-23T17:50:27Z",
+   "segment": "online",
+   "date": "2026-11-18",
+   "name": "Alpensee Tour (Reg M-C) #84",
+   "complete": true
+  },
+  "limitless_api:6ad8f15d115c12b73a5a907e": {
+   "status": "ok",
+   "fetched_at": "2026-11-30T18:53:13Z",
+   "segment": "online",
+   "date": "2026-11-25",
+   "name": "Alpensee Tour (Reg M-C) #85",
+   "complete": true
+  },
+  "limitless_api:6adff5e180a8f79408d1f34d": {
+   "status": "ok",
+   "fetched_at": "2026-11-09T15:50:59Z",
+   "segment": "online",
+   "date": "2026-11-02",
+   "name": "Amyverse VGC Champions Arena #17 ❤️ Cash Prize!",
+   "complete": true
+  },
+  "limitless_api:6ae18daf80a8f79408d1ff13": {
+   "status": "ok",
+   "fetched_at": "2026-11-16T15:26:57Z",
+   "segment": "online",
+   "date": "2026-11-11",
+   "name": "Tuesday Throwdowns #3 (Top Cut, $50 for 1st)",
+   "complete": true
+  },
+  "limitless_api:6ae575670d00101b48bf316a": {
+   "status": "ok",
+   "fetched_at": "2026-11-09T15:50:59Z",
+   "segment": "online",
+   "date": "2026-11-06",
+   "name": "Friday Fight Night 80! $50 Prize & Team Report",
+   "complete": true
+  },
+  "limitless_api:6ae69d2eae67092a40740695": {
+   "status": "ok",
+   "fetched_at": "2026-11-16T15:26:57Z",
+   "segment": "online",
+   "date": "2026-11-11",
+   "name": "🍋Sitrus-Series🍋|Champions-MC|#82",
+   "complete": true
+  },
+  "limitless_api:6ae8e279e94eae0f94745a97": {
+   "status": "ok",
+   "fetched_at": "2026-11-16T15:26:57Z",
+   "segment": "online",
+   "date": "2026-11-09",
+   "name": "Amyverse VGC Champions Arena #18 ❤️ Cash Prize!",
+   "complete": true
+  },
+  "limitless_api:6aea24ef0c463890f304a725": {
+   "status": "ok",
+   "fetched_at": "2026-11-09T15:50:59Z",
+   "segment": "online",
+   "date": "2026-11-07",
+   "name": "⚔️Torre Lotta Cup #3⚔️ 🏆50€ Amazon Gift Cards🏆",
+   "complete": true
+  },
+  "limitless_api:6aec7ff70c463890f304bd58": {
+   "status": "ok",
+   "fetched_at": "2026-11-23T17:50:27Z",
+   "segment": "online",
+   "date": "2026-11-18",
+   "name": "🍋Sitrus-Series🍋|Champions-MC|#83",
+   "complete": true
+  },
+  "limitless_api:6aee023ee99f3235a75e23c6": {
+   "status": "ok",
+   "fetched_at": "2026-11-16T15:26:57Z",
+   "segment": "online",
+   "date": "2026-11-14",
+   "name": "VGC Indigo League #7 (Prize: Shiny Heatran)",
+   "complete": true
+  },
+  "limitless_api:6aef2c0cc931f53978d957f8": {
+   "status": "ok",
+   "fetched_at": "2026-11-16T15:26:57Z",
+   "segment": "online",
+   "date": "2026-11-15",
+   "name": "Team Philippines @ VRWC 2026: Tryouts #1 🇵🇭 ONLY",
+   "complete": true
+  },
+  "limitless_api:6aef3ca2c931f53978d95882": {
+   "status": "ok",
+   "fetched_at": "2026-11-16T15:26:57Z",
+   "segment": "online",
+   "date": "2026-11-13",
+   "name": "Friday Fight Night 81! $50 Prize & Team Report",
+   "complete": true
+  },
+  "limitless_api:6af0acfdc931f53978d967ee": {
+   "status": "ok",
+   "fetched_at": "2026-11-23T17:50:27Z",
+   "segment": "online",
+   "date": "2026-11-21",
+   "name": "⚔️Torre Lotta Cup #4⚔️ 🏆50€ Amazon Gift Cards🏆",
+   "complete": true
+  },
+  "limitless_api:6af1b942e99f3235a75e4b36": {
+   "status": "ok",
+   "fetched_at": "2026-11-16T15:26:57Z",
+   "segment": "online",
+   "date": "2026-11-12",
+   "name": "MetaVGC Arena #5 | Reg M-C | $10 Prize + Shinies",
+   "complete": true
+  },
+  "limitless_api:6af28d46e99f3235a75e5895": {
+   "status": "ok",
+   "fetched_at": "2026-11-23T17:50:27Z",
+   "segment": "online",
+   "date": "2026-11-16",
+   "name": "Amyverse VGC Champions Arena #19 ❤️ Cash Prize!",
+   "complete": true
+  },
+  "limitless_api:6af5b1c900d53a11f5b91f07": {
+   "status": "ok",
+   "fetched_at": "2026-11-30T18:53:13Z",
+   "segment": "online",
+   "date": "2026-11-25",
+   "name": "🍋Sitrus-Series🍋|Champions-MC|#84",
+   "complete": true
+  },
+  "limitless_api:6af66fed00d53a11f5b9293e": {
+   "status": "ok",
+   "fetched_at": "2026-11-23T17:50:27Z",
+   "segment": "online",
+   "date": "2026-11-15",
+   "name": "Open Champions League #6 (20 USD to 1st)",
+   "complete": true
+  },
+  "limitless_api:6af743b9ee43ef7891473645": {
+   "status": "ok",
+   "fetched_at": "2026-11-16T15:26:57Z",
+   "segment": "online",
+   "date": "2026-11-14",
+   "name": "⛩️Chadweezy95 $60 VGC Champions Tourny Ep 37!⛩️",
+   "complete": true
+  },
+  "limitless_api:6af7f53cb2fccaf0272d1cb8": {
+   "status": "ok",
+   "fetched_at": "2026-11-23T17:50:27Z",
+   "segment": "online",
+   "date": "2026-11-20",
+   "name": "Friday Fight Night 82! $50 Prize & Team Report",
+   "complete": true
+  },
+  "limitless_api:6afba7bfb2fccaf0272d46ea": {
+   "status": "ok",
+   "fetched_at": "2026-11-30T18:53:13Z",
+   "segment": "online",
+   "date": "2026-11-23",
+   "name": "Amyverse VGC Champions Arena #20 ❤️ Cash Prize!",
+   "complete": true
+  },
+  "limitless_api:6afcb24bee43ef78914773e1": {
+   "status": "ok",
+   "fetched_at": "2026-11-30T18:53:13Z",
+   "segment": "online",
+   "date": "2026-11-24",
+   "name": "Beaniest Path to Stuttgart! #5 M-C Shiny Prizes",
+   "complete": true
+  },
+  "limitless_api:6b013e66e0b5cca158bba495": {
+   "status": "ok",
+   "fetched_at": "2026-11-30T18:53:13Z",
+   "segment": "online",
+   "date": "2026-11-27",
+   "name": "Friday Fight Night 83! $50 Prize & Team Report",
+   "complete": true
+  },
+  "vgchistory:laic-2026": {
+   "status": "ok",
+   "fetched_at": "2026-11-30T18:53:13Z",
+   "segment": "in_person",
+   "date": "2026-11-20",
+   "name": "2027 Latin America International Championships",
+   "complete": true,
+   "city": "sao-paulo"
+  },
+  "vgchistory:regional-baltimore-2027": {
+   "status": "ok",
+   "fetched_at": "2026-10-21T16:05:50Z",
+   "segment": "in_person",
+   "date": "2026-09-18",
+   "name": "Baltimore Regional Championships 2027",
+   "complete": true,
+   "city": "baltimore"
+  },
+  "vgchistory:regional-brisbane-2027": {
+   "status": "ok",
+   "fetched_at": "2026-10-21T16:05:50Z",
+   "segment": "in_person",
+   "date": "2026-09-26",
+   "name": "Brisbane Regional Championships 2027",
+   "complete": true,
+   "city": "brisbane"
+  },
+  "vgchistory:regional-frankfurt-2027": {
+   "status": "ok",
+   "fetched_at": "2026-10-21T16:05:50Z",
+   "segment": "in_person",
+   "date": "2026-09-26",
+   "name": "Frankfurt Regional Championships 2027",
+   "complete": true,
+   "city": "frankfurt"
+  },
+  "vgchistory:regional-gdansk-2027": {
+   "status": "ok",
+   "fetched_at": "2026-11-02T15:24:19Z",
+   "segment": "in_person",
+   "date": "2026-10-31",
+   "name": "Gdańsk Regional Championships 2027",
+   "complete": true,
+   "city": "gdansk"
+  },
+  "vgchistory:regional-louisville-2027": {
+   "status": "ok",
+   "fetched_at": "2026-10-21T16:05:50Z",
+   "segment": "in_person",
+   "date": "2026-10-10",
+   "name": "Louisville Regional Championships 2027",
+   "complete": true,
+   "city": "louisville"
+  },
+  "vgchistory:regional-nice-2027": {
+   "status": "ok",
+   "fetched_at": "2026-10-21T16:05:50Z",
+   "segment": "in_person",
+   "date": "2026-10-17",
+   "name": "Nice Regional Championships 2027",
+   "complete": true,
+   "city": "nice"
+  },
+  "vgchistory:regional-puebla-2027": {
+   "status": "ok",
+   "fetched_at": "2026-11-02T15:24:19Z",
+   "segment": "in_person",
+   "date": "2026-10-24",
+   "name": "Puebla Regional Championships 2027",
+   "complete": false,
+   "city": "puebla"
+  },
+  "vgchistory:regional-recife-2027": {
+   "status": "ok",
+   "fetched_at": "2026-10-21T16:05:50Z",
+   "segment": "in_person",
+   "date": "2026-10-03",
+   "name": "Recife Regional Championships 2027",
+   "complete": true,
+   "city": "recife"
+  },
+  "vgchistory:special-event-buenos-aires-2027": {
+   "status": "ok",
+   "fetched_at": "2026-11-23T17:50:27Z",
+   "segment": "in_person",
+   "date": "2026-11-14",
+   "name": "Buenos Aires Special Event 2027",
+   "complete": true,
+   "city": "buenos-aires"
+  }
+ }
+}
