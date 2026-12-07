@@ -12,10 +12,20 @@
   "mechanics": [
     "mega-evolution"
   ],
-  "rules": {},
+  "rules": {
+    "held_items": {
+      "duplicates_allowed": false
+    },
+    "timers_seconds": {
+      "match": 1200,
+      "player": 420,
+      "turn": 45,
+      "team_preview": 90
+    }
+  },
   "official_url": "https://champions-news.pokemon-home.com/en/page/878.html",
   "detected_at": "2026-12-06T21:29:09Z",
-  "checked_at": "2026-12-06T21:29:09Z",
+  "checked_at": "2026-12-07T18:56:54Z",
   "confidence": "medium",
   "stale": false,
   "agreeing_sources": [
@@ -33,7 +43,7 @@
       "url": "https://champions-news.pokemon-home.com/en/json/list.json",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-06T21:29:09Z",
+      "fetched_at": "2026-12-07T18:56:54Z",
       "current_vote": "M-D",
       "upcoming": [],
       "notes": []
@@ -42,11 +52,11 @@
       "source_id": "vgchistory",
       "display_name": "VGC History",
       "kind": "community",
-      "url": "https://vgchistory.com/",
-      "status": "blocked",
-      "error": "robots.txt disallows https://vgchistory.com/data.js",
-      "fetched_at": null,
-      "current_vote": null,
+      "url": "https://vgchistory.com/data.js",
+      "status": "ok",
+      "error": null,
+      "fetched_at": "2026-12-07T18:56:54Z",
+      "current_vote": "M-C",
       "upcoming": [],
       "notes": []
     },
@@ -57,7 +67,7 @@
       "url": "https://play.limitlesstcg.com/api/",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-06T21:29:09Z",
+      "fetched_at": "2026-12-07T18:56:54Z",
       "current_vote": "M-C",
       "upcoming": [],
       "notes": [
@@ -71,7 +81,7 @@
       "url": "https://victoryroad.pro/champions-regulations/",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-06T21:29:09Z",
+      "fetched_at": "2026-12-07T18:56:54Z",
       "current_vote": "M-D",
       "upcoming": [],
       "notes": []
@@ -83,7 +93,7 @@
       "url": "https://www.pikalytics.com/ai/pokedex",
       "status": "ok",
       "error": null,
-      "fetched_at": "2026-12-06T21:29:09Z",
+      "fetched_at": "2026-12-07T18:56:54Z",
       "current_vote": "M-D",
       "upcoming": [],
       "notes": [
@@ -92,7 +102,6 @@
     }
   ],
   "warnings": [
-    "The official window for M-D contains today, but other sources still disagree: M-C (limitless_api).",
-    "Regulation changed from M-C; previous data archived to E:/VGC/vgc-coach-esteban/data/archive/M-C."
+    "The official window for M-D contains today, but other sources still disagree: M-C (limitless_api, vgchistory)."
   ]
 }
